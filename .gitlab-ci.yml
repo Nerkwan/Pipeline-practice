@@ -48,4 +48,5 @@ deploy_image:
     - my_branch
   stage: deploy
   script:
-    - echo "Deploying new image to $DEPLOYMENT_ENVIRONMENT..."
+    - echo "Deploying new image to $DEPLOYMENT_ENVIRONMENT using the following configuration file - $PROPERTIES_FILE..."
+    - cat $PROPERTIES_FILE
