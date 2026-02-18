@@ -23,7 +23,3 @@ run_unit_tests:
     when: always
     reports:
       junit: app/junit.xml
-
-run_lint_tests:
-  tags:
-
