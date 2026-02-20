@@ -11,6 +11,7 @@ stages:
 
 run_unit_tests:
   image: node:25-alpine3.22
+  stage: test
   tags:
     - vm
     - docker
@@ -23,3 +24,23 @@ run_unit_tests:
     when: always
     reports:
       junit: app/junit.xml
+
+build_image:
+  stage: build
+  tags:
+    - vm
+    - shell
+  script:
+    - docker build -t registry.gitlab.com/twn-gitlabcicd-course/mynodeapp-cicd-project:1.0 .
+
+push_image:
+  stage: deploy
+  needs:
+    - build_image
+  tags:
+    - vm
+    - shell
+  before_script:
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD rigistry.gitlab.com
+  script:
+    - docker push registry.gitlab.com/twn-gitlabcicd-course/mynodeapp-cicd-project
