@@ -41,6 +41,6 @@ push_image:
     - vm
     - shell
   before_script:
-    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD rigistry.gitlab.com
+    - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD registry.gitlab.com
   script:
     - docker push registry.gitlab.com/nerkwan/pipeline-practice:1.0
