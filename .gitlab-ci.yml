@@ -4,7 +4,7 @@ workflow:
       when: never
     - when: always
 variables:
-  $MICRO_SERVICE: shopping-cart
+  MICRO_SERVICE: shopping-cart
   IMAGE_NAME: $CI_REGISTRY_IMAGE/microsevice/$MICRO_SERVICE
   IMAGE_TAG: 1.1
 stages:
