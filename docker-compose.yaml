@@ -1,0 +1,6 @@
+version: "3.9"
+
+services:
+  app:
+    image: registry.gitlab.com/suffer-group/pipeline-practice-2:1.2
+    ports: 3000:3000
