@@ -5,9 +5,8 @@ workflow:
     - when: always
 variables:
   IMAGE_NAME: $CI_REGISTRY_IMAGE
-  IMAGE_TAG: "1.3"
-  DEV_SERVER_HOST: 13.48.67.128
-  DEV_ENDPOINT: http://ec2-13-48-67-128.eu-north-1.compute.amazonaws.com:3000
+  DEV_SERVER_HOST: 13.60.252.187
+  DEV_ENDPOINT: ec2-13-60-252-187.eu-north-1.compute.amazonaws.com:3000
 
 stages:
   - test
@@ -35,8 +34,18 @@ build_image:
   tags:
     - vm
     - shell
+  before_script:
+    #retrieve version tag from pacckage.json with jq utilite
+    - export PACKAGE_JSON_VERSION=$(cat app/package.json | jq -r .version)
+    #$CI_PIPELINE_IID — predefined variable
+    - export VERSION=$PACKAGE_JSON_VERSION.$CI_PIPELINE_IID
+    #writing version of build in file to transfer it to push_image stage
+    - echo $VERSION > build_version.txt
   script:
-    - docker build -t $IMAGE_NAME:$IMAGE_TAG .
+    - docker build -t $IMAGE_NAME:$VERSION .
+  artifacts:
+    paths:
+      - build_version.txt
 
 push_image:
   stage: build
@@ -46,9 +55,11 @@ push_image:
     - vm
     - shell
   before_script:
+    #writing content of build_version.txt to env variable
+    - export VERSION=$(cat build_version.txt)
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
   script:
-    - docker push $IMAGE_NAME:$IMAGE_TAG
+    - docker push $IMAGE_NAME:$VERSION
 
 deploy_to_dev:
   stage: deploy
@@ -62,7 +73,8 @@ deploy_to_dev:
   #IMAGE_NAME and IMAGE_TAG env on dev server
     - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY -l ubuntu $DEV_SERVER_HOST "
       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
-      export IMAGE_NAME=$IMAGE_NAME && export IMAGE_TAG=$IMAGE_TAG &&
+      export IMAGE_NAME=$IMAGE_NAME && 
+      export IMAGE_TAG=$VERSION &&
       docker-compose -f docker-compose.yaml down && 
       docker-compose -f docker-compose.yaml up -d"
   environment:
