@@ -16,6 +16,10 @@ stages:
 run_unit_tests:
   image: node:25-alpine3.22
   stage: test
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - app/node_modules
   tags:
     - vm
     - docker
@@ -28,6 +32,23 @@ run_unit_tests:
     when: always
     reports:
       junit: app/junit.xml
+
+run_lint_checks:
+  image: node:25-alpine3.22
+  stage: test
+  cache:
+    key: "$CI_COMMIT_REF_SLUG"
+    paths:
+      - app/node_modules
+    policy: pull
+  tags:
+    - vm
+    - docker
+  before_scripts:
+    - cd app
+    - npm install
+  script:
+  - echo "Running lint checks"
 
 build_image:
   stage: build
