@@ -48,7 +48,7 @@ run_lint_checks:
     - cd app
     - npm install
   script:
-  - echo "Running lint checks"
+    - echo "Running lint checks"
 
 build_image:
   stage: build
