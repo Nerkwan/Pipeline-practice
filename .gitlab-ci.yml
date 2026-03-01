@@ -44,7 +44,7 @@ run_lint_checks:
   tags:
     - vm
     - docker
-  before_scripts:
+  before_script:
     - cd app
     - npm install
   script:
