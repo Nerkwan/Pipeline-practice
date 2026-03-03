@@ -39,7 +39,7 @@ sast:
 build_image:
   stage: build
   tags:
-    - vm
+    - local
     - shell
   before_script:
     #retrieve version tag from pacckage.json with jq utilite
@@ -60,7 +60,7 @@ push_image:
   needs:
     - build_image
   tags:
-    - local
+    - vm
     - shell
   before_script:
     - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY
