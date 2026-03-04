@@ -39,7 +39,7 @@ sast:
 build_image:
   stage: build
   tags:
-    - local
+    - vm
     - shell
   before_script:
     #retrieve version tag from pacckage.json with jq utilite
