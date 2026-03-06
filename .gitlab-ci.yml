@@ -10,7 +10,7 @@ variables:
   STAGING_SERVER_HOST: 13.63.170.38
   STAGING_ENDPOINT: https://ec2-13-63-170-38.eu-north-1.compute.amazonaws.com:4000
   PROD_SERVER_HOST: 13.63.170.38
-  PROD_ENDPOINT: https://ec2-13-63-170-38.eu-north-1.compute.amazonaws.com:4000
+  PROD_ENDPOINT: https://ec2-13-63-170-38.eu-north-1.compute.amazonaws.com:5000
 
 include:
   - template: Jobs/SAST.gitlab-ci.yml
