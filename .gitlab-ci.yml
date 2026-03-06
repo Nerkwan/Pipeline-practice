@@ -98,8 +98,8 @@ push_image:
       export DC_IMAGE_NAME=$IMAGE_NAME && 
       export DC_IMAGE_TAG=$VERSION &&
       export DC_APP_PORT=$APP_PORT &&
-      docker-compose -f docker-compose.yaml down && 
-      docker-compose -f docker-compose.yaml up -d"
+      docker compose -f docker-compose.yaml down && 
+      docker compose -f docker-compose.yaml up -d"
   environment:
     name: $DEPLOY_ENV
     url: $ENDPOINT
