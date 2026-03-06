@@ -88,11 +88,11 @@ push_image:
     ENDPOINT: ""
   before_script:
     - chmod 400 $SSH_PRIVATE_KEY
-    - scp -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY ./docker-compose.yaml ubuntu@$SERVER_HOST:/home/ubuntu
+    - scp -o StrictHostKeyChecking=no -i $SSH_KEY ./docker-compose.yaml ubuntu@$SERVER_HOST:/home/ubuntu
   script:
   #IMAGE_NAME and IMAGE_TAG env on dev server
   #DC in env variables -- Docker Compose
-    - ssh -o StrictHostKeyChecking=no -i $SSH_PRIVATE_KEY -l ubuntu $SERVER_HOST "
+    - ssh -o StrictHostKeyChecking=no -i $SSH_KEY -l ubuntu $SERVER_HOST "
       docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD $CI_REGISTRY &&
       export COMPOSE_PROJECT_NAME=$DEPLOY_ENV &&
       export DC_IMAGE_NAME=$IMAGE_NAME && 
