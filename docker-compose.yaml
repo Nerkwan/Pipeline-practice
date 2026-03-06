@@ -2,6 +2,6 @@ version: "3.9"
 
 services:
   app:
-    image: ${IMAGE_NAME}:${IMAGE_TAG}
+    image: ${DC_IMAGE_NAME}:${DC_IMAGE_TAG}
     ports: 
-      - ${APP_PORT}:3000
+      - ${DC_APP_PORT}:3000
