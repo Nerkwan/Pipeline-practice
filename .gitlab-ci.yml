@@ -116,6 +116,9 @@ deploy_to_dev:
 
 run_functional_tests:
   stage: deploy_dev
+  tags:
+    - local
+    - shell
   needs:
     - deploy_to_dev
   script:
@@ -133,6 +136,9 @@ deploy_to_staging:
 
 run_perfomance_tests:
   stage: deploy_staging
+  tags:
+    - local
+    - shell
   needs:
     - deploy_to_staging
   script:
@@ -147,4 +153,5 @@ deploy_to_prod:
     DEPLOY_ENV: production
     APP_PORT: 5000
     ENDPOINT: $PROD_ENDPOINT
+  when: manual
 
